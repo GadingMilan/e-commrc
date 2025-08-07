@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="/dist/output.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <body class="relative min-h-screen bg-black text-white overflow-hidden">
+        <!-- Background Gambar -->
+        <section class="bg-center bg-no-repeat bg-[url('/src/img/bg_login.png')]">
+            <!-- Kontainer Form -->
+            <div class="flex items-center justify-center min-h-screen">
+                <div class="bg-opacity-80 p-8 rounded-lg w-full max-w-md">
+                    <h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
+
+                    <input type="text" placeholder="Nomor HP atau Email"
+                        class="mb-4 w-full px-4 py-2 bg-gray-700 text-white rounded focus:outline-none" />
+
+                    <input type="password" placeholder="Password"
+                        class="mb-2 w-full px-4 py-2 bg-gray-700 text-white rounded focus:outline-none" />
+
+                    <div class="flex justify-end text-sm mb-4">
+                        <a href="#" class="text-gray-300 hover:underline">Lupa Password?</a>
+                    </div>
+
+                        <a href="home.html">
+                    <button class="w-full bg-yellow-400 text-black py-2 rounded font-bold hover:bg-yellow-500 mb-4">
+                        Selanjutnya
+                    </button>
+                    </a>
+
+                    <div class="text-center text-sm text-gray-400 mb-2">
+                        Belum memiliki akun? <a href="./register.html" class="text-white hover:underline">Daftar</a>
+                    </div>
+
+                    <div class="text-center text-sm text-gray-400 mb-4">atau</div>
+
+                    <button
+                        class="w-full border border-yellow-400 py-2 rounded text-white hover:bg-yellow-400 hover:text-black flex items-center justify-center gap-2">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google">
+                        Google
+                    </button>
+                </div>
+        </section>
+        <script src="../path/to/flowbite/dist/flowbite.min.js"></script>
+    </body>
+
+</html>

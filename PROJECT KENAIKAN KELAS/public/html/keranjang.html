@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang Belanja - Toko Toko</title>
+    <link href="/dist/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-black fixed w-full z-20 top-0 start-0 border-b border-black dark:border-gray-600">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="../html/home.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-semibold whitespace-nowrap text-yellow-400">Toko Toko</span>
+            </a>
+            <div class="flex md:order-2 ml-auto">
+                <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search"
+                    aria-expanded="false"
+                    class="md:hidden text-gray-500 dark:text-gray-400 hover:bg-black dark:hover:bg-black focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-yellow-400 rounded-lg text-sm p-2.5 me-1">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 20 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="mr-5 flex items-center space-x-6 md:order-2 rtl:space-x-reverse text-yellow-400">
+                <!-- Keranjang -->
+                <button id="cart-btn" class="relative p-2 hover:opacity-80 rounded-full transition">
+                    <i class="fas fa-shopping-cart text-xl border-s border-yellow-400 ps-4"></i>
+                    <span id="cart-count"
+                        class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+                </button>
+
+                <!-- Profile -->
+                <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                    <button type="button"
+                        class="flex text-sm rounded-full md:me-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                        id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown"
+                        data-dropdown-placement="bottom">
+                        <span class="sr-only">Open user menu</span>
+                        <img src="/src/img/user-solid.svg" alt="Profile" class="w-6 h-6">
+                    </button>
+                    <!-- Dropdown menu -->
+                    <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-sm dark:bg-gray-700 dark:divide-gray-600"
+                        id="user-dropdown">
+                        <div class="px-4 py-3">
+                            <span class="block text-sm text-gray-900 dark:text-white">Rega Syakib Ramadhan</span>
+                            <span class="block text-sm  text-gray-500 truncate dark:text-gray-400">rega@gmail.com</span>
+                        </div>
+                        <ul class="py-2" aria-labelledby="user-menu-button">
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Edit
+                                    Profile</a>
+                            </li>
+                            <li>
+                                <a href="/public/html/landing.html"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign
+                                    out</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <button data-collapse-toggle="navbar-user" type="button"
+                        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                        aria-controls="navbar-user" aria-expanded="false">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative hidden md:block md-order-1 ml-25">
+                <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                    </svg>
+                </div>
+                <input type="text" id="search-navbar"
+                    class="w-220 p-2 ps-10 text-sm text-white border border-yellow-400 rounded-lg bg-black focus:ring-yellow-400 focus:border-yellow-400 dark:border-yellow-400 dark:placeholder-white dark:text-white dark:focus:ring-yellow-400 dark:focus:border-yellow-400"
+                    placeholder="Search...">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Space untuk fixed navbar -->
+    <div class="h-18"></div>
+
+    <!-- Cart Content -->
+    <main class="container mx-auto my-8 px-4">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold">Keranjang Belanja</h1>
+            <div class="flex items-center space-x-4">
+                <button id="selectAllBtn" class="flex items-center text-sm text-gray-700 hover:text-black">
+                    <i id="selectAllIcon" class="far fa-square mr-2"></i>
+                    <span>Pilih Semua</span>
+                </button>
+                <button id="clearAllBtn" class="text-sm text-red-600 hover:text-red-800">
+                    <i class="fas fa-trash-alt mr-1"></i> Hapus Semua
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <!-- Cart Items -->
+            <div id="cartItems" class="divide-y">
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="p-4 bg-gray-50 border-t">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="text-gray-600">Total Harga:</p>
+                        <p class="text-2xl font-bold">Rp <span id="cartTotal">0</span></p>
+                    </div>
+                    <button id="checkoutBtn" class="bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg text-lg transition">
+                        Checkout (<span id="totalItems">0</span>)
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 text-center">*Harga sudah termasuk PPN</p>
+            </div>
+        </div>
+
+        <!-- Cart Kosong -->
+        <div id="emptyCartMessage" class="hidden text-center py-10">
+            <i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl text-gray-600 mb-2">Keranjang belanja Anda kosong</h3>
+            <p class="text-gray-500 mb-6">Mulai belanja sekarang dan temukan produk menarik!</p>
+            <a href="../html/home.html" class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-6 rounded-lg inline-block">
+                Belanja Sekarang
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Toko</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">Tempat belanja kebutuhan fashion dan lifestyle terbaik
+                    dengan harga terjangkau dan kualitas terbaik.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Layanan</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Bantuan</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Cara Belanja</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Tentang Kami</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Karier</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Ikuti Kami</h3>
+                <div class="flex items-center space-x-4 mt-2">
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"
+                            class="w-6 h-6" />
+                    </a>
+                </div>
+                <div class="flex space-x-4 mt-6">
+                    <a href="#">
+                        <img src="/src/img/Google_Play_Store_badge_EN.svg.webp" alt="Download di Google Play"
+                            class="h-10" />
+                    </a>
+                    <a href="#">
+                        <img src="/src/img/Download_on_the_App_Store_Badge.svg.webp" alt="Download di App Store"
+                            class="h-10" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 py-4 text-center text-gray-500 text-xs">
+            &copy; 2025 FakeStore. All rights reserved. Powered by Open Source ❤️
+        </div>
+    </footer>
+
+    <!-- Loading -->
+    <div id="loading" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl flex flex-col items-center">
+            <div class="loader mb-4"></div>
+            <p>Memproses...</p>
+        </div>
+    </div>
+
+    <script src="../js/js.js"></script>
+</body>
+
+</html>

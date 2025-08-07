@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Toko Toko</title>
+    <link href="/dist/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/flowbite@2.3.0/dist/flowbite.min.js"></script>
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-black fixed w-full z-20 top-0 start-0 border-b border-black dark:border-gray-600">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="home.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-semibold whitespace-nowrap text-yellow-400">Toko China</span>
+            </a>
+            <div class="flex md:order-2 ml-auto">
+                <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search"
+                    aria-expanded="false"
+                    class="md:hidden text-gray-500 dark:text-gray-400 hover:bg-black dark:hover:bg-black focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-yellow-400 rounded-lg text-sm p-2.5 me-1">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 20 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="mr-5 flex items-center space-x-6 md:order-2 rtl:space-x-reverse text-yellow-400">
+                <!-- Keranjang -->
+                <a href="keranjang.html">
+                    <button id="cart-btn" class="relative p-2 hover:opacity-80 rounded-full transition">
+                        <i class="fas fa-shopping-cart text-xl border-s border-yellow-400 ps-4"></i>
+                        <span id="cartCount"
+                            class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                </a>
+
+                <!-- Profile -->
+                <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                    <button type="button"
+                        class="flex text-sm rounded-full md:me-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
+                        id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown"
+                        data-dropdown-placement="bottom">
+                        <span class="sr-only">Open user menu</span>
+                        <img src="/src/img/user-solid.svg" alt="Profile" class="w-6 h-6">
+                    </button>
+                    <!-- Dropdown menu -->
+                    <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-sm dark:bg-gray-700 dark:divide-gray-600"
+                        id="user-dropdown">
+                        <div class="px-4 py-3">
+                            <span id="dropdown-user-name" class="block text-sm text-gray-900 dark:text-white">Rega
+                                Syakib Ramadhan</span>
+                            <span id="dropdown-user-email"
+                                class="block text-sm text-gray-500 truncate dark:text-gray-400">rega@gmail.com</span>
+                        </div>
+                        <ul class="py-2" aria-labelledby="user-menu-button">
+                            <li>
+                                <a href="/public/html/profile.html"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Edit
+                                    Profile</a>
+                            </li>
+                            <li>
+                                <a href="/public/html/landing.html"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign
+                                    out</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <button data-collapse-toggle="navbar-user" type="button"
+                        class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                        aria-controls="navbar-user" aria-expanded="false">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar and Filter -->
+            <div class="flex items-center md:order-1 ml-25 space-x-2">
+                <!-- Search Bar -->
+                <div class="relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                        </svg>
+                    </div>
+                    <input type="text" id="search-navbar"
+                        class="block w-190 p-2 ps-10 text-sm text-white border border-yellow-400 rounded-lg bg-black focus:ring-yellow-400 focus:border-yellow-400 dark:border-yellow-400 dark:placeholder-white dark:text-white dark:focus:ring-yellow-400 dark:focus:border-yellow-400"
+                        placeholder="Cari produk...">
+                    <div id="search-results"
+                        class="absolute z-10 w-190 mt-1 bg-white rounded-lg shadow-lg hidden max-h-96 overflow-y-auto">
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="relative">
+                    <button id="categoryFilterBtn"
+                        class="flex items-center justify-between w-40 p-2 text-sm text-white border border-yellow-400 rounded-lg bg-black hover:bg-gray-800 focus:ring-yellow-400 focus:border-yellow-400">
+                        <span>Semua Kategori</span>
+                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div id="categoryFilterDropdown"
+                        class="hidden absolute z-10 mt-1 w-48 bg-white rounded-md shadow-lg">
+                        <ul class="py-1">
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category"
+                                    data-category="all">Semua Kategori</a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category"
+                                    data-category="electronics">Elektronik</a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category"
+                                    data-category="jewelery">Perhiasan</a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category"
+                                    data-category="men's clothing">Pakaian Pria</a>
+                            </li>
+                            <li>
+                                <a href="#"
+                                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category"
+                                    data-category="women's clothing">Pakaian Wanita</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Space untuk fixed navbar -->
+    <div class="h-18"></div>
+
+    <!-- Checkout Content -->
+    <main class="container mx-auto my-8 px-4">
+        <div class="flex items-center mb-6">
+            <a href="keranjang.html" class="text-blue-600 hover:underline flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Kembali ke Keranjang
+            </a>
+        </div>
+        <h1 class="text-2xl font-bold ml-4">Checkout</h1>
+
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Form Data Pengiriman -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow p-6 mb-6">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Informasi Pengiriman</h2>
+                    <form id="shippingForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Nama
+                                    Lengkap</label>
+                                <input type="text" id="fullName" name="fullName" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                            <div>
+                                <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-1">Nomor
+                                    Telepon</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Alamat
+                                Lengkap</label>
+                            <textarea id="address" name="address" rows="3" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div>
+                                <label for="province"
+                                    class="block text-sm font-medium text-gray-700 mb-1">Provinsi</label>
+                                <select id="province" name="province" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="">Pilih Provinsi</option>
+                                    <option value="DKI Jakarta">DKI Jakarta</option>
+                                    <option value="Jawa Barat">Jawa Barat</option>
+                                    <option value="Jawa Tengah">Jawa Tengah</option>
+                                    <option value="Jawa Timur">Jawa Timur</option>
+                                    <option value="Banten">Banten</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="city"
+                                    class="block text-sm font-medium text-gray-700 mb-1">Kota/Kabupaten</label>
+                                <select id="city" name="city" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                    <option value="">Pilih Kota/Kabupaten</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="postalCode" class="block text-sm font-medium text-gray-700 mb-1">Kode
+                                    Pos</label>
+                                <input type="text" id="postalCode" name="postalCode" required
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="shippingMethod" class="block text-sm font-medium text-gray-700 mb-1">Metode
+                                Pengiriman</label>
+                            <select id="shippingMethod" name="shippingMethod" required
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                <option value="">Pilih Kurir</option>
+                                <option value="jne">JNE - Reguler (Rp 15,000)</option>
+                                <option value="jne-express">JNE - Express (Rp 25,000)</option>
+                                <option value="tiki">TIKI - Reguler (Rp 18,000)</option>
+                                <option value="pos">POS Indonesia (Rp 12,000)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Metode Pembayaran</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <input id="bank-transfer" name="payment-method" type="radio" value="bank-transfer" checked
+                                class="h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300">
+                            <label for="bank-transfer" class="ml-3 block text-sm font-medium text-gray-700">
+                                <div class="flex items-center">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Bank Transfer"
+                                        class="w-8 h-8 mr-2">
+                                    Transfer Bank
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="credit-card" name="payment-method" type="radio" value="credit-card"
+                                class="h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300">
+                            <label for="credit-card" class="ml-3 block text-sm font-medium text-gray-700">
+                                <div class="flex items-center">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Credit Card"
+                                        class="w-8 h-8 mr-2">
+                                    Kartu Kredit/Debit
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="e-wallet" name="payment-method" type="radio" value="e-wallet"
+                                class="h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300">
+                            <label for="e-wallet" class="ml-3 block text-sm font-medium text-gray-700">
+                                <div class="flex items-center">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png" alt="E-Wallet"
+                                        class="w-8 h-8 mr-2">
+                                    Dompet Digital (OVO, Gopay, Dana)
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="cod" name="payment-method" type="radio" value="cod"
+                                class="h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-gray-300">
+                            <label for="cod" class="ml-3 block text-sm font-medium text-gray-700">
+                                <div class="flex items-center">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/3132/3132693.png" alt="COD"
+                                        class="w-8 h-8 mr-2">
+                                    Bayar di Tempat (COD)
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Detail Kartu Kredit (muncul jika dipilih) -->
+                    <div id="creditCardDetails" class="mt-4 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cardNumber" class="block text-sm font-medium text-gray-700 mb-1">Nomor
+                                    Kartu</label>
+                                <input type="text" id="cardNumber" name="cardNumber"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div>
+                                <label for="cardName" class="block text-sm font-medium text-gray-700 mb-1">Nama di
+                                    Kartu</label>
+                                <input type="text" id="cardName" name="cardName"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    placeholder="Nama Pemilik Kartu">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div>
+                                <label for="expiryDate" class="block text-sm font-medium text-gray-700 mb-1">Masa
+                                    Berlaku</label>
+                                <input type="text" id="expiryDate" name="expiryDate"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    placeholder="MM/YY">
+                            </div>
+                            <div>
+                                <label for="cvv" class="block text-sm font-medium text-gray-700 mb-1">CVV</label>
+                                <input type="text" id="cvv" name="cvv"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Pesanan -->
+            <div>
+                <div class="bg-white rounded-lg shadow p-6 sticky top-4">
+                    <h2 class="text-xl font-bold mb-4 border-b pb-2">Ringkasan Pesanan</h2>
+
+                    <div id="orderSummaryItems" class="space-y-4 mb-4 max-h-64 overflow-y-auto">
+                        <!-- Items akan diisi oleh JavaScript -->
+                    </div>
+
+                    <div class="border-t pt-4 space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Subtotal</span>
+                            <span class="font-medium">Rp <span id="subtotal">0</span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Biaya Pengiriman</span>
+                            <span class="font-medium">Rp <span id="shippingCost">0</span></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Pajak (10%)</span>
+                            <span class="font-medium">Rp <span id="tax">0</span></span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold mt-2 pt-2 border-t">
+                            <span>Total</span>
+                            <span>Rp <span id="totalAmount">0</span></span>
+                        </div>
+                    </div>
+
+                    <button id="placeOrderBtn"
+                        class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg mt-6 transition">
+                        <i class="fas fa-shopping-bag mr-2"></i> Pesan Sekarang
+                    </button>
+
+                    <p class="text-xs text-gray-500 mt-2 text-center">
+                        Dengan melanjutkan, Anda menyetujui Syarat & Ketentuan dan Kebijakan Privasi kami.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Toko China</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">Tempat belanja kebutuhan fashion dan lifestyle terbaik
+                    dengan harga terjangkau dan kualitas terbaik.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Layanan</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Bantuan</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Cara Belanja</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Tentang Kami</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Karier</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Ikuti Kami</h3>
+                <div class="flex items-center space-x-4 mt-2">
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"
+                            class="w-6 h-6" />
+                    </a>
+                </div>
+                <div class="flex space-x-4 mt-6">
+                    <a href="#">
+                        <img src="/src/img/Google_Play_Store_badge_EN.svg.webp" alt="Download di Google Play"
+                            class="h-10" />
+                    </a>
+                    <a href="#">
+                        <img src="/src/img/Download_on_the_App_Store_Badge.svg.webp" alt="Download di App Store"
+                            class="h-10" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 py-4 text-center text-gray-500 text-xs">
+            &copy; 2025 FakeStore. All rights reserved. Powered by Open Source ❤️
+        </div>
+    </footer>
+
+    <!-- Loading -->
+    <div id="loading" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl flex flex-col items-center">
+            <div class="loader mb-4"></div>
+            <p>Memproses...</p>
+        </div>
+    </div>
+
+    <!-- Modal Sukses -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl max-w-md w-full text-center">
+            <div class="text-green-500 text-5xl mb-4">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Pesanan Berhasil!</h3>
+            <p class="text-gray-600 mb-4">Terima kasih telah berbelanja di Toko Toko. Pesanan Anda sedang diproses.</p>
+
+            <div class="bg-gray-100 p-4 rounded mb-4 text-left">
+                <p class="font-semibold">No. Pesanan: <span id="orderNumber" class="font-normal">#TOKO123456</span></p>
+                <p class="font-semibold">Total Pembayaran: <span id="orderTotal" class="font-normal">Rp 0</span></p>
+                <p class="font-semibold">Metode Pembayaran: <span id="orderPaymentMethod" class="font-normal">-</span>
+                </p>
+
+                <div class="mt-3 border-t pt-3">
+                    <h4 class="font-semibold mb-2">Produk yang dibeli:</h4>
+                    <div id="orderProducts" class="space-y-2">
+                        <!-- Daftar produk akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-4">
+                <a href="home.html"
+                    class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-6 rounded-lg inline-block">
+                    Kembali Berbelanja
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/js.js"></script>
+</body>
+
+</html>

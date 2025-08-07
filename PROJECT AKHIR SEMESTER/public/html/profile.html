@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Toko China</title>
+    <link href="/dist/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/flowbite@2.3.0/dist/flowbite.min.js"></script>
+    <style>
+        #change-avatar-btn {
+            width: 1.25rem;
+            height: 1.25rem;
+            font-size: 0.6rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-black fixed w-full z-20 top-0 start-0">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="home.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-semibold whitespace-nowrap text-yellow-400">Toko China</span>
+            </a>
+            <div class="flex md:order-2 ml-auto">
+                <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false" class="md:hidden text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-600 rounded-lg text-sm p-2.5 me-1">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="mr-5 flex items-center space-x-6 md:order-2 rtl:space-x-reverse text-yellow-400">
+                <!-- Keranjang -->
+                <a href="keranjang.html">
+                    <button id="cart-btn" class="relative p-2 hover:opacity-80 rounded-full transition">
+                        <i class="fas fa-shopping-cart text-xl border-s border-white ps-4"></i>
+                        <span id="cartCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                </a>
+                <!-- Profile -->
+                <div class="flex items-center md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                    <button type="button" class="flex text-sm rounded-full md:me-0 focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600" id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom">
+                        <span class="sr-only">Open user menu</span>
+                        <img src="/src/img/user-solid.svg" alt="Profile" class="w-5 h-5" id="dropdown-user-avatar">
+                    </button>
+                    <!-- Dropdown menu -->
+                    <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-sm dark:bg-gray-700 dark:divide-gray-600" id="user-dropdown">
+                        <div class="px-4 py-3">
+                            <span class="block text-sm text-gray-900 dark:text-white" id="dropdown-user-name">Rega Syakib Ramadhan</span>
+                            <span class="block text-sm text-gray-500 truncate dark:text-gray-400" id="dropdown-user-email">rega@gmail.com</span>
+                        </div>
+                        <ul class="py-2" aria-labelledby="user-menu-button">
+                            <li>
+                                <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Edit Profile</a>
+                            </li>
+                            <li>
+                                <a href="landing.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">Sign out</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <button data-collapse-toggle="navbar-user" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-user" aria-expanded="false">
+                    </button>
+                </div>
+            </div>
+            <!-- Search Bar and Filter -->
+            <div class="flex items-center md:order-1 ml-25 space-x-2">
+                <!-- Search Bar -->
+                <div class="relative">
+                    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                        </svg>
+                    </div>
+                    <input type="text" id="search-navbar" class="block w-190 p-2 ps-10 text-sm text-white border border-yellow-400 rounded-lg bg-black focus:ring-yellow-500 focus:border-yellow-500" placeholder="Cari produk...">
+                    <div id="search-results" class="absolute z-10 w-190 mt-1 bg-black rounded-lg shadow-lg hidden max-h-96 overflow-y-auto"></div>
+                </div>
+                <!-- Category Filter -->
+                <div class="relative">
+                    <button id="categoryFilterBtn" class="flex items-center justify-between w-40 p-2 text-sm text-white border border-yellow-400 rounded-lg bg-black focus:ring-yellow-500 focus:border-yellow-500">
+                        <span>Semua Kategori</span>
+                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div id="categoryFilterDropdown" class="hidden absolute z-10 mt-1 w-48 bg-black rounded-md shadow-lg">
+                        <ul class="py-1">
+                            <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category" data-category="all">Semua Kategori</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category" data-category="electronics">Elektronik</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category" data-category="jewelery">Perhiasan</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category" data-category="men's clothing">Pakaian Pria</a></li>
+                            <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 filter-category" data-category="women's clothing">Pakaian Wanita</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Space untuk fixed navbar -->
+    <div class="h-18"></div>
+    <!-- Profile Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-6">
+            <!-- Sidebar Menu -->
+            <div class="bg-white rounded-lg shadow-sm p-4 h-fit sticky top-20">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="relative">
+                        <img id="profile-avatar" src="/src/img/user-solid.svg" alt="Profile" class="w-16 h-16 rounded-full object-cover border-2 border-yellow-500">
+                        <button id="change-avatar-btn" class="absolute bottom-0 right-0 bg-yellow-500 text-white rounded-full p-1 hover:bg-yellow-600 transition cursor-pointer">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/jpeg,image/png" class="hidden">
+                    </div>
+                    <div>
+                        <h3 id="profile-name" class="font-semibold">Rega Syakib Ramadhan</h3>
+                        <p id="profile-email" class="text-sm text-gray-500">rega@gmail.com</p>
+                        <div class="flex items-center mt-1">
+                            <i class="fas fa-star text-yellow-400 text-xs"></i>
+                            <span class="text-xs text-gray-500 ml-1">4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="space-y-1">
+                    <li>
+                        <a href="#" class="flex mt-5 items-center gap-3 p-3 text-yellow-600 rounded-lg profile-menu-active">
+                            <i class="fas fa-user w-5 text-center"></i>
+                            <span>Akun Saya</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="address.html" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-100 rounded-lg profile-menu-item">
+                            <i class="fas fa-map-marker-alt w-5 text-center"></i>
+                            <span>Alamat Saya</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="riwayat.html" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-100 rounded-lg profile-menu-item">
+                            <i class="fas fa-shopping-bag w-5 text-center"></i>
+                            <span>Pesanan Saya</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-100 rounded-lg profile-menu-item">
+                            <i class="fas fa-cog w-5 text-center"></i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-6 pt-4 border-t border-gray-200">
+                    <a href="#" class="flex items-center gap-3 p-3 text-gray-600 hover:bg-gray-100 rounded-lg profile-menu-item">
+                        <i class="fas fa-question-circle w-5 text-center"></i>
+                        <span>Bantuan</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Main Content -->
+            <div class="flex-1 bg-white rounded-lg shadow-sm p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold">Akun Saya</h2>
+                    <button id="edit-profile-btn" class="text-yellow-600 hover:text-yellow-700 font-medium">
+                        <i class="fas fa-edit mr-1"></i> Edit Profil
+                    </button>
+                </div>
+                <!-- Profile Info -->
+                <div id="profile-info">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Username</h3>
+                            <p id="info-username" class="text-gray-800 font-medium">rega123</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Nama Lengkap</h3>
+                            <p id="info-name" class="text-gray-800 font-medium">Rega Syakib Ramadhan</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Email</h3>
+                            <p id="info-email" class="text-gray-800 font-medium">rega@gmail.com</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Nomor Telepon</h3>
+                            <p id="info-phone" class="text-gray-800 font-medium">081234567890</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Nama Toko</h3>
+                            <p id="info-store-name" class="text-gray-800 font-medium">Rega Store</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Jenis Kelamin</h3>
+                            <p id="info-gender" class="text-gray-800 font-medium">Laki-laki</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Tanggal Lahir</h3>
+                            <p id="info-birthdate" class="text-gray-800 font-medium">01 Januari 1990</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Bergabung Sejak</h3>
+                            <p class="text-gray-800 font-medium">15 Maret 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Edit Profile Form (Hidden by default) -->
+                <form id="profile-form" class="hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label for="edit-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="edit-username" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" value="rega123">
+                            <p class="text-xs text-gray-500 mt-1">Username hanya dapat diubah satu (1) kali.</p>
+                        </div>
+                        <div>
+                            <label for="edit-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="edit-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" value="Rega Syakib Ramadhan">
+                        </div>
+                        <div>
+                            <label for="edit-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="edit-email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" value="rega@gmail.com">
+                        </div>
+                        <div>
+                            <label for="edit-phone" class="block text-sm font-medium text-gray-700 mb-1">Nomor Telepon</label>
+                            <input type="tel" id="edit-phone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" value="081234567890">
+                        </div>
+                        <div>
+                            <label for="edit-store-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Toko</label>
+                            <input type="text" id="edit-store-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500" value="Rega Store">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Jenis Kelamin</label>
+                            <div class="flex gap-4">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="male" class="text-yellow-600 focus:ring-yellow-500" checked>
+                                    <span class="ml-2">Laki-laki</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="female" class="text-yellow-600 focus:ring-yellow-500">
+                                    <span class="ml-2">Perempuan</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="other" class="text-yellow-600 focus:ring-yellow-500">
+                                    <span class="ml-2">Lainnya</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Lahir</label>
+                            <div class="flex gap-4">
+                                <select id="edit-day" class="w-1/3 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <option value="" disabled selected>Tanggal</option>
+                                </select>
+                                <select id="edit-month" class="w-1/3 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <option value="" disabled selected>Bulan</option>
+                                </select>
+                                <select id="edit-year" class="w-1/3 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <option value="" disabled selected>Tahun</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-3">
+                        <button type="button" id="cancel-edit-btn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100">Batal</button>
+                        <button type="submit" class="px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700 font-medium">Simpan Perubahan</button>
+                    </div>
+                </form>
+                <!-- Change Password Section -->
+                <div class="border-t border-gray-200 pt-6 mt-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-medium">Ubah Password</h3>
+                        <button id="toggle-password-form" class="text-yellow-600 hover:text-yellow-700 font-medium">
+                            <i class="fas fa-lock mr-1"></i> Ubah Password
+                        </button>
+                    </div>
+                    <form id="change-password-form" class="hidden mt-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="current-password" class="block text-sm font-medium text-gray-700 mb-1">Password Saat Ini</label>
+                                <div class="relative">
+                                    <input type="password" id="current-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <button type="button" class="absolute right-3 top-2 text-gray-500 toggle-password" data-target="current-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="new-password" class="block text-sm font-medium text-gray-700 mb-1">Password Baru</label>
+                                <div class="relative">
+                                    <input type="password" id="new-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <button type="button" class="absolute right-3 top-2 text-gray-500 toggle-password" data-target="new-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1">Minimal 6 karakter</p>
+                            </div>
+                            <div>
+                                <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password Baru</label>
+                                <div class="relative">
+                                    <input type="password" id="confirm-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500">
+                                    <button type="button" class="absolute right-3 top-2 text-gray-500 toggle-password" data-target="confirm-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button type="button" id="cancel-password-btn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100">Batal</button>
+                            <button type="submit" class="px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700 font-medium">Simpan Password</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- Account Security Section -->
+                <div class="border-t border-gray-200 pt-6 mt-8">
+                    <h3 class="text-lg font-medium mb-4">Keamanan Akun</h3>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h4 class="font-medium">Verifikasi Email</h4>
+                                <p class="text-sm text-gray-600">Email Anda belum terverifikasi</p>
+                            </div>
+                            <button class="px-3 py-1 bg-yellow-600 text-white text-sm rounded-md hover:bg-yellow-700">Verifikasi Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Toko China</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">Tempat belanja kebutuhan fashion dan lifestyle terbaik dengan harga terjangkau dan kualitas terbaik.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Layanan</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Bantuan</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Cara Belanja</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Tentang Kami</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Karier</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Ikuti Kami</h3>
+                <div class="flex items-center space-x-4 mt-2">
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" class="w-6 h-6" />
+                    </a>
+                </div>
+                <div class="flex space-x-4 mt-6">
+                    <a href="#">
+                        <img src="/src/img/Google_Play_Store_badge_EN.svg.webp" alt="Download di Google Play" class="h-10" />
+                    </a>
+                    <a href="#">
+                        <img src="/src/img/Download_on_the_App_Store_Badge.svg.webp" alt="Download di App Store" class="h-10" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 py-4 text-center text-gray-500 text-xs">
+            © 2025 Toko China. All rights reserved.
+        </div>
+    </footer>
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-8 right-8 text-white px-6 py-4 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] opacity-0 translate-y-5 transition-all duration-300 ease-in-out z-100 flex items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+    <!-- Loading Indicator -->
+    <div id="loading" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-xl flex flex-col items-center">
+            <div class="loader mb-4"></div>
+            <p>Memproses...</p>
+        </div>
+    </div>
+    <script>
+        let isEditing = false;
+        document.addEventListener('DOMContentLoaded', function () {
+            loadUserData();
+            setupEventListeners();
+            initUI();
+        });
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('userData')) || {
+                username: 'rega123',
+                name: 'Rega Syakib Ramadhan',
+                email: 'rega@gmail.com',
+                phone: '081234567890',
+                storeName: 'Rega Store',
+                gender: 'male',
+                day: '1',
+                month: '1',
+                year: '1990',
+                avatar: '/src/img/user-solid.svg',
+                joinDate: '2023-03-15'
+            };
+            document.getElementById('profile-name').textContent = userData.name;
+            document.getElementById('profile-email').textContent = userData.email;
+            document.getElementById('info-username').textContent = userData.username;
+            document.getElementById('info-name').textContent = userData.name;
+            document.getElementById('info-email').textContent = userData.email;
+            document.getElementById('info-phone').textContent = userData.phone;
+            document.getElementById('info-store-name').textContent = userData.storeName;
+            document.getElementById('info-gender').textContent = userData.gender === 'male' ? 'Laki-laki' : userData.gender === 'female' ? 'Perempuan' : 'Lainnya';
+            document.getElementById('profile-avatar').src = userData.avatar;
+            document.getElementById('dropdown-user-avatar').src = userData.avatar;
+            document.getElementById('dropdown-user-name').textContent = userData.name;
+            document.getElementById('dropdown-user-email').textContent = userData.email;
+            const days = document.getElementById('edit-day');
+            const months = document.getElementById('edit-month');
+            const years = document.getElementById('edit-year');
+            for (let i = 1; i <= 31; i++) {
+                days.options.add(new Option(i, i));
+            }
+            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            for (let i = 0; i < monthNames.length; i++) {
+                months.options.add(new Option(monthNames[i], i + 1));
+            }
+            const currentYear = new Date().getFullYear();
+            for (let i = currentYear; i >= 1900; i--) {
+                years.options.add(new Option(i, i));
+            }
+            if (userData.day) document.getElementById('edit-day').value = userData.day;
+            if (userData.month) document.getElementById('edit-month').value = userData.month;
+            if (userData.year) document.getElementById('edit-year').value = userData.year;
+            if (userData.gender) {
+                document.querySelector(`input[name="gender"][value="${userData.gender}"]`).checked = true;
+            }
+            if (userData.day && userData.month && userData.year) {
+                const date = new Date(userData.year, userData.month - 1, userData.day);
+                const options = { day: 'numeric', month: 'long', year: 'numeric' };
+                document.getElementById('info-birthdate').textContent = date.toLocaleDateString('id-ID', options);
+            }
+        }
+        function setupEventListeners() {
+            const changeAvatarBtn = document.getElementById('change-avatar-btn');
+            const avatarInput = document.getElementById('avatar-input');
+            changeAvatarBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                avatarInput.click();
+            });
+            avatarInput.addEventListener('change', handleAvatarChange);
+            const editBtn = document.getElementById('edit-profile-btn');
+            const cancelBtn = document.getElementById('cancel-edit-btn');
+            const profileInfo = document.getElementById('profile-info');
+            const profileForm = document.getElementById('profile-form');
+            editBtn.addEventListener('click', function () {
+                toggleEditMode(true);
+                profileInfo.classList.add('hidden');
+                profileForm.classList.remove('hidden');
+                const userData = JSON.parse(localStorage.getItem('userData')) || {
+                    username: 'rega123',
+                    name: 'Rega Syakib Ramadhan',
+                    email: 'rega@gmail.com',
+                    phone: '081234567890',
+                    storeName: 'Rega Store',
+                    gender: 'male',
+                    day: '1',
+                    month: '1',
+                    year: '1990'
+                };
+                document.getElementById('edit-username').value = userData.username;
+                document.getElementById('edit-name').value = userData.name;
+                document.getElementById('edit-email').value = userData.email;
+                document.getElementById('edit-phone').value = userData.phone;
+                document.getElementById('edit-store-name').value = userData.storeName;
+                document.getElementById('edit-day').value = userData.day;
+                document.getElementById('edit-month').value = userData.month;
+                document.getElementById('edit-year').value = userData.year;
+                document.querySelector(`input[name="gender"][value="${userData.gender}"]`).checked = true;
+            });
+            cancelBtn.addEventListener('click', function () {
+                toggleEditMode(false);
+                profileInfo.classList.remove('hidden');
+                profileForm.classList.add('hidden');
+            });
+            profileForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                saveChanges();
+            });
+            const togglePasswordBtn = document.getElementById('toggle-password-form');
+            const passwordForm = document.getElementById('change-password-form');
+            const cancelPasswordBtn = document.getElementById('cancel-password-btn');
+            togglePasswordBtn.addEventListener('click', function () {
+                passwordForm.classList.toggle('hidden');
+                this.innerHTML = passwordForm.classList.contains('hidden') ? '<i class="fas fa-lock mr-1"></i> Ubah Password' : '<i class="fas fa-times mr-1"></i> Tutup';
+            });
+            cancelPasswordBtn.addEventListener('click', function () {
+                passwordForm.classList.add('hidden');
+                togglePasswordBtn.innerHTML = '<i class="fas fa-lock mr-1"></i> Ubah Password';
+                document.getElementById('change-password-form').reset();
+            });
+            document.getElementById('change-password-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                showLoading();
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                setTimeout(() => {
+                    if (!currentPassword) {
+                        hideLoading();
+                        showToast('Masukkan password saat ini', 'error');
+                        return;
+                    }
+                    if (newPassword !== confirmPassword) {
+                        hideLoading();
+                        showToast('Password baru tidak cocok', 'error');
+                        return;
+                    }
+                    if (newPassword.length < 6) {
+                        hideLoading();
+                        showToast('Password minimal 6 karakter', 'error');
+                        return;
+                    }
+                    hideLoading();
+                    showToast('Password berhasil diubah', 'success');
+                    document.getElementById('change-password-form').reset();
+                    passwordForm.classList.add('hidden');
+                    togglePasswordBtn.innerHTML = '<i class="fas fa-lock mr-1"></i> Ubah Password';
+                }, 1500);
+            });
+            document.querySelectorAll('.toggle-password').forEach(button => {
+                button.addEventListener('click', function () {
+                    const targetId = this.getAttribute('data-target');
+                    const input = document.getElementById(targetId);
+                    const icon = this.querySelector('i');
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                    icon.classList.toggle('fa-eye');
+                    icon.classList.toggle('fa-eye-slash');
+                });
+            });
+        }
+        function handleAvatarChange(e) {
+            const file = e.target.files[0];
+            if (!file) {
+                showToast('Tidak ada file yang dipilih', 'error');
+                return;
+            }
+            if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+                showToast('Format gambar harus .JPEG atau .PNG', 'error');
+                e.target.value = '';
+                return;
+            }
+            if (file.size > 1024 * 1024) {
+                showToast('Ukuran gambar maksimal 1MB', 'error');
+                e.target.value = '';
+                return;
+            }
+            showLoading();
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const avatarUrl = event.target.result;
+                const profileAvatar = document.getElementById('profile-avatar');
+                const dropdownAvatar = document.getElementById('dropdown-user-avatar');
+                profileAvatar.src = avatarUrl;
+                dropdownAvatar.src = avatarUrl;
+                const userData = JSON.parse(localStorage.getItem('userData')) || {};
+                const updatedUser = { ...userData, avatar: avatarUrl };
+                localStorage.setItem('userData', JSON.stringify(updatedUser));
+                const profileUpdatedEvent = new CustomEvent('profileUpdated', { detail: updatedUser });
+                window.dispatchEvent(profileUpdatedEvent);
+                hideLoading();
+                showToast('Foto profil berhasil diubah', 'success');
+                e.target.value = '';
+            };
+            reader.onerror = function () {
+                hideLoading();
+                showToast('Gagal membaca file gambar', 'error');
+                e.target.value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+        function toggleEditMode(enable) {
+            isEditing = enable;
+            const editBtn = document.getElementById('edit-profile-btn');
+            const fields = ['edit-username', 'edit-name', 'edit-email', 'edit-phone', 'edit-store-name', 'edit-day', 'edit-month', 'edit-year'];
+            if (enable) {
+                editBtn.innerHTML = '<i class="fas fa-times mr-1"></i> Batal';
+                fields.forEach(field => {
+                    document.getElementById(field).disabled = false;
+                });
+                document.querySelectorAll('input[name="gender"]').forEach(input => input.disabled = false);
+            } else {
+                editBtn.innerHTML = '<i class="fas fa-edit mr-1"></i> Edit Profil';
+                fields.forEach(field => {
+                    document.getElementById(field).disabled = true;
+                });
+                document.querySelectorAll('input[name="gender"]').forEach(input => input.disabled = true);
+            }
+        }
+        function saveChanges() {
+            showLoading();
+            const day = document.getElementById('edit-day').value;
+            const month = document.getElementById('edit-month').value;
+            const year = document.getElementById('edit-year').value;
+            if (!day || !month || !year) {
+                hideLoading();
+                showToast('Harap pilih tanggal, bulan, dan tahun secara lengkap.', 'error');
+                return;
+            }
+            setTimeout(() => {
+                const updatedUser = {
+                    username: document.getElementById('edit-username').value,
+                    name: document.getElementById('edit-name').value,
+                    email: document.getElementById('edit-email').value,
+                    phone: document.getElementById('edit-phone').value,
+                    storeName: document.getElementById('edit-store-name').value,
+                    gender: document.querySelector('input[name="gender"]:checked')?.value || '',
+                    day: day,
+                    month: month,
+                    year: year,
+                    avatar: document.getElementById('profile-avatar').src,
+                    joinDate: '2023-03-15'
+                };
+                localStorage.setItem('userData', JSON.stringify(updatedUser));
+                const profileUpdatedEvent = new CustomEvent('profileUpdated', { detail: updatedUser });
+                window.dispatchEvent(profileUpdatedEvent);
+                toggleEditMode(false);
+                document.getElementById('profile-info').classList.remove('hidden');
+                document.getElementById('profile-form').classList.add('hidden');
+                loadUserData();
+                hideLoading();
+                showToast('Profil berhasil diperbarui', 'success');
+            }, 1000);
+        }
+        function updateProfile(updatedUser) {
+            localStorage.setItem('userData', JSON.stringify(updatedUser));
+            const profileUpdatedEvent = new CustomEvent('profileUpdated', { detail: updatedUser });
+            window.dispatchEvent(profileUpdatedEvent);
+            loadUserData();
+        }
+        function initUI() {
+            document.querySelectorAll('.profile-menu-item').forEach(item => {
+                item.addEventListener('click', function () {
+                    document.querySelectorAll('.profile-menu-item').forEach(i => {
+                        i.classList.remove('profile-menu-active');
+                        i.classList.add('text-gray-600', 'hover:bg-gray-100');
+                    });
+                    this.classList.add('profile-menu-active');
+                    this.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                });
+            });
+        }
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.className = 'fixed bottom-8 right-8 text-white px-6 py-4 rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.1)] opacity-0 translate-y-5 transition-all duration-300 ease-in-out z-100 flex items-center gap-2';
+            if (type === 'success') {
+                toast.classList.add('bg-yellow-500');
+                toast.querySelector('i').className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                toast.classList.add('bg-red-500');
+                toast.querySelector('i').className = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                toast.classList.add('bg-yellow-500');
+                toast.querySelector('i').className = 'fas fa-exclamation-triangle';
+            }
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-5');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            }, 100);
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-5');
+            }, 3000);
+        }
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+        }
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

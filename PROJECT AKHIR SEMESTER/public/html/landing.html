@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/dist/output.css" rel="stylesheet">
+    <title>Toko Toko</title>
+</head>
+
+<body class="bg-white text-gray-800">
+    <!-- Navbar -->
+    <nav class="bg-black fixed w-full z-20 top-0 start-0 border-b border-black dark:border-gray-600">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-2xl font-semibold whitespace-nowrap text-yellow-400">Toko China</span>
+            </a>
+            <div class="flex md:order-2 ml-auto">
+                <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search"
+                    aria-expanded="false"
+                    class="md:hidden text-gray-500 dark:text-gray-400 hover:bg-black dark:hover:bg-black focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-yellow-400 rounded-lg text-sm p-2.5 me-1">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 20 20">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <a type="button" href="./login.html"
+                    class="text-sm px-4 py-2 border border-yellow-400 text-yellow-400 rounded hover:bg-yellow-400 hover:text-black transition mr-4">Login</a>
+                <a type="button" href="./register.html"
+                    class="text-sm px-4 py-2 border border-yellow-400 text-yellow-400 rounded hover:bg-yellow-400 hover:text-black transition">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Space untuk fixed navbar -->
+    <div class="h-20"></div>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto mt-10 px-6 animate__animated animate__fadeIn">
+        <section class="flex flex-col md:flex-row items-center gap-8">
+            <div class="md:w-1/2 text-left">
+                <p class="text-black font-bold italic text-lg">
+                    Elegance is Our Good Taste!!!
+                </p>
+                <h1 class="text-4xl font-bold mt-2">
+                    THE BEST COLLECTIONS
+                </h1>
+                <h2 class="text-2xl text-yellow-500 font-bold mt-2">
+                    Exchanges &amp; Returns
+                </h2>
+                <p class="text-gray-600 mt-4">
+                    We offer all services in one place including exchanges &amp; returns, free shipping, valuable
+                    prices, and 24/7 support. Use the navigation buttons below to find out more information about us and
+                    our services. Share and tell your friends about us.
+                </p>
+                <div class="mt-6 space-x-4">
+                    <a class="bg-gray-200 text-gray-800 px-6 py-2 rounded shadow hover:bg-gray-300 transition" href="../html/register.html">
+                        More Details
+                    </a>
+                    <a class="bg-yellow-500 text-white px-6 py-2 rounded shadow hover:bg-yellow-600 transition"
+                        href="../html/register.html">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center gap-4">
+                <img alt="Man in stylish suit" class="w-1/2 rounded-xl shadow-md" src="/src/img/6._1000x1000.jpg" />
+                <img alt="Woman in stylish outfit" class="w-1/2 rounded-xl shadow-md" src="/src/img/w9C1O2xIiV.jpg" />
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Section -->
+    <section class="bg-black py-16 mt-10">
+        <div class="container mx-auto text-center">
+            <p class="text-yellow-500 font-bold text-lg">
+                CHECK OUT THE LATEST ADDED PRODUCTS BELOW.
+            </p>
+            <h2 class="text-3xl font-bold mt-2 text-yellow-400">
+                LATEST PRODUCTS
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+                <!-- Product 1 -->
+                <div
+                    class="rounded-2xl bg-gray-200 p-4 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img alt="Product 1" class="w-full rounded"
+                        src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg" />
+                    <h3 class="text-lg font-bold mt-2 text-black">Kaos</h3>
+                    <p class="text-black italic">Rp.75.000</p>
+                    <a href="../html/register.html" class="text-yellow-500 hover:underline mt-2 inline-block">Info Lebih Lanjut</a>
+                </div>
+                <!-- Product 2 -->
+                <div
+                    class="rounded-2xl bg-gray-200 p-4 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img alt="Product 2" class="w-full rounded" src="/src/img/Artikel_109_-_Gambar_3_600x600.webp" />
+                    <h3 class="text-lg font-bold mt-2 text-black">Kemeja Lengan Pendek</h3>
+                    <p class="text-black italic">Rp.57.000</p>
+                    <a href="../html/register.html" class="text-yellow-500 hover:underline mt-2 inline-block">Info Lebih Lanjut</a>
+                </div>
+                <!-- Product 3 -->
+                <div
+                    class="rounded-2xl bg-gray-200 p-4 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img alt="Product 3" class="w-full rounded" src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" />
+                    <h3 class="text-lg font-bold mt-2 text-black">Dress Party</h3>
+                    <p class="text-black italic">Rp.69.000</p>
+                    <a href="../html/register.html" class="text-yellow-500 hover:underline mt-2 inline-block">Info Lebih Lanjut</a>
+                </div>
+                <!-- Product 4 -->
+                <div
+                    class="rounded-2xl bg-gray-200 p-4 shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-xl">
+                    <img alt="Product 4" class="w-full rounded"
+                        src="/src/img/qamira_one_set__oneset_abaya_s_1724616625_dda7fbb3_progressive.jpeg" />
+                    <h3 class="text-lg font-bold mt-2 text-black">Baju Muslim</h3>
+                    <p class="text-black italic">Rp.60.000</p>
+                    <a href="../html/register.html" class="text-yellow-500 hover:underline mt-2 inline-block">Info Lebih Lanjut</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pakaian Lelaki -->
+    <section class="bg-gray-500 py-10">
+        <div class="container mx-auto px-4">
+            <h2 class="text-yellow-400 text-xl font-bold mb-6">PAKAIAN LELAKI</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Baris pertama -->
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <!-- Baris kedua -->
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/1361492_0bc834e9-505c-4980-8b8a-06e09928a83b_1920_1920.jpg"
+                        alt="Pakaian Lelaki" class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.75.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pakaian Perempuan -->
+    <section class="bg-gray-500 py-10">
+        <div class="container mx-auto px-4">
+            <h2 class="text-yellow-400 text-xl font-bold mb-6">PAKAIAN PEREMPUAN</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Baris pertama -->
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <!-- Baris kedua -->
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+                <div class="bg-white rounded shadow p-2">
+                    <img src="/src/img/b468bc1a0e9fc98514421fbafccda3eb.jpg" alt="Pakaian Perempuan"
+                        class="w-full rounded">
+                    <p class="text-center mt-2 font-medium">Rp.69.000</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-center mt-10">
+            <a href="../html/register.html"
+                class="bg-yellow-400 text-black px-6 py-2 rounded-full font-bold hover:bg-yellow-300 transition">
+                Shop Now
+            </a>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h2 class="text-2xl font-bold mb-4">Toko</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">Tempat belanja kebutuhan fashion dan lifestyle terbaik
+                    dengan harga terjangkau dan kualitas terbaik.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Layanan</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Bantuan</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Pengembalian</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Cara Belanja</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Tentang Kami</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Profil</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Karier</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-semibold mb-3 border-b border-gray-700 pb-1">Ikuti Kami</h3>
+                <div class="flex items-center space-x-4 mt-2">
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"
+                            class="w-6 h-6" />
+                    </a>
+                    <a href="#" class="hover:opacity-80 transition-transform transform hover:scale-110">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"
+                            class="w-6 h-6" />
+                    </a>
+                </div>
+                <div class="flex space-x-4 mt-6">
+                    <a href="#">
+                        <img src="/src/img/Google_Play_Store_badge_EN.svg.webp" alt="Download di Google Play" class="h-10" />
+                    </a>
+                    <a href="#">
+                        <img src="/src/img/Download_on_the_App_Store_Badge.svg.webp" alt="Download di App Store"
+                            class="h-10" />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 py-4 text-center text-gray-500 text-xs">
+            &copy; 2025 FakeStore. All rights reserved. Powered by Open Source ❤️
+        </div>
+    </footer>
+</body>
+
+</html>
